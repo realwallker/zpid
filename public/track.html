@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seguimiento de viaje — Zpid</title>
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><a class="brand" href="/"><span class="bolt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Zpid</a><span class="muted">Seguimiento en vivo</span></header>
+    <div id="map"></div>
+    <section class="sheet" id="sheet"><p class="muted">Cargando…</p></section>
+  </div>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module">
+    /* global L */
+    import { api, connectSocket } from '/js/api.js';
+    import { $, esc, STATUS_LABEL } from '/js/ui.js';
+    import { createMap, icons, moveMarker } from '/js/map.js';
+
+    const token = location.pathname.split('/').pop();
+    let car;
+    const map = await createMap($('#map'));
+    try {
+      const { ride } = await api(`/track/${encodeURIComponent(token)}`);
+      L.marker([ride.pickup_lat, ride.pickup_lng], { icon: icons.pickup() }).addTo(map);
+      L.marker([ride.dropoff_lat, ride.dropoff_lng], { icon: icons.dropoff() }).addTo(map);
+      map.fitBounds([[ride.pickup_lat, ride.pickup_lng], [ride.dropoff_lat, ride.dropoff_lng]], { padding: [60, 60] });
+      render(ride);
+      const socket = connectSocket({ trackToken: token });
+      socket.on('track:update', render);
+      socket.on('driver:location', showCar);
+    } catch (e) {
+      $('#sheet').innerHTML = `<p class="error">${esc(e.message)}</p>`;
+    }
+    function showCar(loc) {
+      if (!loc) return;
+      if (!car) car = L.marker([loc.lat, loc.lng], { icon: icons.car(loc.heading) }).addTo(map);
+      else moveMarker(car, loc);
+    }
+    function render(r) {
+      showCar(r.driver_location);
+      $('#sheet').innerHTML = `
+        <div class="status-line">${['accepted', 'arrived', 'in_progress'].includes(r.status) ? '<span class="pulse"></span>' : ''}${STATUS_LABEL[r.status]}</div>
+        <p class="muted">Viaje de ${esc(r.rider_name || '')} con Zpid</p>
+        ${r.driver_name ? `<div class="driver-card"><div class="avatar">${esc(r.driver_name[0])}</div><div><b>${esc(r.driver_name)}</b><br><small>${esc(r.vehicle_make)} ${esc(r.vehicle_model)} · ${esc(r.color || '')}</small><br><span class="plate">${esc(r.plate)}</span></div></div>` : ''}
+        <dl class="kv"><dt>Origen</dt><dd>${esc(r.pickup_address || '')}</dd><dt>Destino</dt><dd>${esc(r.dropoff_address || '')}</dd></dl>
+        <a class="btn danger block" href="tel:911" style="margin-top:1rem">🆘 Emergencia: ECU 911</a>`;
+    }
+  </script>
+</body>
+</html>

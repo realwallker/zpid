@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Zpid Admin</title>
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .admin { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    .admin nav { background: var(--panel); border-right: 1px solid var(--line); padding: 1rem; display: flex; flex-direction: column; gap: .25rem; }
+    .admin nav button { text-align: left; background: none; border: 0; color: var(--muted); padding: .6rem .7rem; border-radius: 9px; font: 600 .95rem var(--font); cursor: pointer; display: flex; justify-content: space-between; }
+    .admin nav button.active, .admin nav button:hover { background: var(--panel-2); color: var(--text); }
+    .admin main { padding: 1.4rem; overflow: auto; }
+    .grid4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 1.2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+    .tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .3rem .8rem; }
+    .toolbar { display: flex; gap: .5rem; align-items: center; margin-bottom: .9rem; flex-wrap: wrap; }
+    .toolbar select, .toolbar input { width: auto; }
+    #live-map { height: 65vh; border-radius: var(--radius); border: 1px solid var(--line); }
+    .badge { background: var(--danger); color: #fff; border-radius: 999px; padding: 0 .45rem; font-size: .75rem; }
+    @media (max-width: 800px) { .admin { grid-template-columns: 1fr; } .admin nav { flex-direction: row; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

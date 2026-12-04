@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>Zpid — Viajes 100% eléctricos en Ecuador</title>
+  <meta name="description" content="Zpid es la app de viajes de Ecuador con autos 100% eléctricos. Silenciosos, modernos y sin emisiones. Únete a la comunidad.">
+  <meta property="og:title" content="Zpid — Viajes 100% eléctricos en Ecuador">
+  <meta property="og:description" content="Pide un auto eléctrico moderno o maneja el tuyo y gana. Únete a la beta.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+    header.nav { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; }
+    header.nav nav { display: flex; gap: .5rem; }
+    .hero { padding: 3.5rem 0 3rem; display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
+    .hero h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); letter-spacing: -.035em; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; }
+    .cta { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .phone { background: linear-gradient(160deg, #13213b, #0c1528); border: 1px solid var(--line); border-radius: 34px; padding: 1.2rem; box-shadow: var(--shadow); }
+    .phone .screen { background: var(--bg); border-radius: 24px; padding: 1rem; display: grid; gap: .6rem; }
+    .counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1.5rem 0 0; }
+    .counter .stat b { font-size: 1.6rem; color: var(--accent); }
+    section { padding: 3.5rem 0; }
+    section h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -.02em; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .cards .card h3 { font-size: 1.15rem; }
+    .icon { font-size: 1.8rem; margin-bottom: .4rem; }
+    .prices .price { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .join { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 820px) { .hero, .join { grid-template-columns: 1fr; } .hero { padding-top: 1.5rem; } header.nav nav .btn.ghost { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/"><span class="bolt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Zpid</a>
+      <nav><a class="btn sm ghost" href="/conductor">Soy conductor</a><a class="btn sm primary" href="/app">Pedir viaje</a></nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <span class="pill ok">⚡ Beta en Quito · Guayaquil · Cuenca</span>
+        <h1 style="margin-top:.8rem">Muévete en <em>eléctrico</em>.<br>Muévete con Zpid.</h1>
+        <p class="lead">La app de viajes de Ecuador con autos <b>100% eléctricos</b> y modernos. Silenciosos, cómodos y sin emisiones.</p>
+        <div class="cta"><a class="btn primary lg" href="/app">Pedir mi primer viaje</a><a class="btn lg" href="#unete">Unirme a la comunidad</a></div>
+        <div class="counter" id="counter">
+          <div class="stat"><b data-k="community">—</b><small class="muted">en la comunidad</small></div>
+          <div class="stat"><b data-k="completed_rides">—</b><small class="muted">viajes eléctricos</small></div>
+          <div class="stat"><b data-k="co2_saved_kg">—</b><small class="muted">kg de CO₂ evitados</small></div>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="status-line"><span class="pulse"></span>Conductor en camino</div>
+          <div class="driver-card" style="margin:0"><div class="avatar">M</div><div><b>María</b> <small>★ 4.9</small><br><small>BYD Dolphin · Blanco</small><br><span class="plate">PBC-2045</span> <small class="muted">🔋 82%</small></div></div>
+          <div class="option selected"><span class="car">🚗</span><span class="info"><b>Zpid Eco</b><small class="muted">Llega en 4 min</small></span><span class="price">$3.40</span></div>
+          <small class="muted" style="text-align:center">🌱 Este viaje evita 1.2 kg de CO₂</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="background:var(--panel)">
+    <div class="wrap">
+      <h2>¿Por qué Zpid?</h2>
+      <div class="cards">
+        <div class="card"><div class="icon">🔋</div><h3>Solo 100% eléctricos</h3><p class="muted">Nada de híbridos ni combustión. Cada auto es verificado por nuestro equipo.</p></div>
+        <div class="card"><div class="icon">🇪🇨</div><h3>Hecho en Ecuador</h3><p class="muted">Pensado para nuestras ciudades, en dólares, con pago en efectivo o transferencia.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Viaja seguro</h3><p class="muted">Conductores verificados, comparte tu viaje en tiempo real y botón directo a ECU 911.</p></div>
+        <div class="card"><div class="icon">💚</div><h3>Mejor para los conductores</h3><p class="muted">Comisión justa del 15%: el conductor se queda con el 85% de cada viaje.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Categorías y tarifas</h2>
+      <p class="muted">Precio cerrado antes de pedir. Sin sorpresas.</p>
+      <div class="cards prices" id="prices"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--panel)" id="unete">
+    <div class="wrap join">
+      <div>
+        <h2>Únete a la comunidad Zpid</h2>
+        <p class="muted">Estamos creciendo poco a poco, con pruebas reales en la calle. Déjanos tus datos y te enviaremos tu invitación para la beta.</p>
+        <div class="cards" style="grid-template-columns:1fr">
+          <div class="card"><h3>🙋 Pasajeros</h3><p class="muted">Sé de los primeros en probar Zpid y ayúdanos con tu feedback.</p></div>
+          <div class="card"><h3>🚘 Conductores con auto eléctrico</h3><p class="muted">¿Tienes un BYD, Tesla, Kia, Hyundai, Nissan Leaf, JAC u otro 100% eléctrico? Genera ingresos con él.</p></div>
+        </div>
+      </div>
+      <form class="card" id="waitlist">
+        <div class="tabs"><button type="button" data-kind="rider" class="active">Quiero viajar</button><button type="button" data-kind="driver">Quiero conducir</button></div>
+        <input type="hidden" name="kind" value="rider">
+        <label>Nombre</label><input name="name" required minlength="2" maxlength="80">
+        <label>Correo</label><input name="email" type="email" required>
+        <div class="row">
+          <div><label>Celular (WhatsApp)</label><input name="phone" type="tel" placeholder="0991234567"></div>
+          <div><label>Ciudad</label><select name="city"><option>Quito</option><option>Guayaquil</option><option>Cuenca</option><option>Otra</option></select></div>
+        </div>
+        <div id="vehicle-field" class="hidden"><label>Tu vehículo eléctrico (marca y modelo)</label><input name="vehicle" placeholder="Ej. BYD Dolphin 2024"></div>
+        <p class="error"></p>
+        <button class="btn primary block lg" type="submit">Quiero mi invitación</button>
+      </form>
+    </div>
+  </section>
+
+  <footer><div class="wrap"><span>© 2026 Zpid · Movilidad eléctrica para Ecuador</span><span><a href="/terminos">Términos y privacidad</a> · <a href="/conductor">Conductores</a></span></div></footer>
+
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { $, esc, money, onSubmit, toast } from '/js/ui.js';
+
+    api('/stats').then(s => document.querySelectorAll('[data-k]').forEach(el => el.textContent = Number(s[el.dataset.k]).toLocaleString('es-EC'))).catch(() => {});
+    api('/config').then(c => {
+      const emoji = { eco: '🚗', confort: '🚙', premium: '✨', xl: '🚐' };
+      $('#prices').innerHTML = c.categories.map(x => `<div class="card"><div class="icon">${emoji[x.id] || '🚗'}</div><h3>${esc(x.name)}</h3>
+        <p class="muted">${esc(x.description)} ${x.seats} pasajeros.</p>
+        <div class="price">desde ${money(x.minimum_fare)}</div><small class="muted">Base ${money(x.base_fare)} + ${money(x.per_km)}/km + ${money(x.per_min)}/min</small></div>`).join('');
+    }).catch(() => {});
+
+    const form = $('#waitlist');
+    form.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => {
+      form.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('active', x === b));
+      form.kind.value = b.dataset.kind;
+      $('#vehicle-field').classList.toggle('hidden', b.dataset.kind !== 'driver');
+    });
+    onSubmit(form, async d => {
+      const r = await api('/waitlist', { method: 'POST', body: d });
+      form.innerHTML = `<h3>¡Listo, ${esc(d.name.split(' ')[0])}! ⚡</h3><p class="muted">Estás en la lista ${d.kind === 'driver' ? 'de conductores' : 'de pasajeros'} (n.º ${r.position}). Te escribiremos pronto con tu invitación.</p>
+        <p>Mientras tanto, comparte Zpid con tus amigos que tengan auto eléctrico.</p>`;
+      toast('¡Te anotamos en la lista!');
+    });
+  </script>
+</body>
+</html>
